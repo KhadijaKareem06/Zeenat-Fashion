@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Complete the Muslimah Look</title>
+    <link href="https://fonts.googleapis.com/css?family=Lora:400,700|Montserrat:300" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Chivo:300,700|Playfair+Display:700i" rel="stylesheet">
+    <link rel="stylesheet" href="css/style_index.css">
+    <link rel="stylesheet" href="css/demo.css">
+    <link rel="stylesheet" href="css/nav.css">
+    <link rel="stylesheet" href="css/categories.css">
+    <link rel="stylesheet" href="css/theme.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/complete-look.css">
+</head>
+<body>
+  <!-- navbar -->
+    <nav>
+      <div class="logo">
+        <h3><a href="zeenat.html" class="logo-name">Zeenat Fashion</a></h3>
+      </div>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="categories.html">Categories</a></li>
+        <li><a href="contact.html">ContactUs</a></li>
+        <li><a href="login.html" id="login">Login</a></li>
+      </ul>
+      <div class="burger">
+        <div class="line1"></div>
+        <div class="line2"></div>
+        <div class="line3"></div>
+      </div>
+    </nav>
+  <!-- navbar -->
+
+  <main class="cl" id="completeLook">
+    <div class="cl-wrap">
+      <a class="cl-back" href="categories.html">&larr; Back to categories</a>
+      <header class="cl-head">
+        <span class="cl-eyebrow" id="clBrand">Zeenat Edit</span>
+        <h1 class="cl-title">Complete the <em>Muslimah</em> look</h1>
+        <p class="cl-sub">Your pick, styled head to toe &mdash; tap any piece to shop it.</p>
+      </header>
+      <div class="cl-grid" id="clGrid"></div>
+      <div class="cl-foot"><a href="categories.html">Choose another look</a></div>
+    </div>
+  </main>
+
+  <script>
+  /* ============ EDIT YOUR LINKS / IMAGES HERE ============
+     Each tile: link = where it goes, img = picture (put files in images/complete-look/).
+     If an img file is missing the tile shows a tidy placeholder instead of a broken image. */
+  var LOOKS = {
+    'vanya-velvet':   { brand:'Vanya',            name:'Velvet Muse \u201925',     desc:'Emerald velvet long shirt',
+                        link:'https://vanya.pk/collections/velvet-muse25/products/kv-81?variant=68104210022649',
+                        img:'images/categories-img/unskippable/vanya-velvet-muse.jpg' },
+    'sapphire-ivory': { brand:'Sapphire',         name:'Ivory Embroidered Suit',  desc:'White shalwar kameez with dupatta',
+                        link:'https://pk.sapphireonline.pk/collections/unstitched/products/PEDYS26V1166.html',
+                        img:'images/categories-img/unskippable/sapphire-ivory.jpg' },
+    'bonanza-peach':  { brand:'Bonanza Satrangi', name:'Peach Festive Suit',      desc:'Embroidered shalwar kameez',
+                        link:'https://bonanzasatrangi.com/products/wus25fe3082',
+                        img:'images/categories-img/unskippable/bonanza-peach.jpg' },
+    'zarposh-blushia':{ brand:'Zarposh',          name:'Blushia',                 desc:'Lilac suit with printed dupatta',
+                        link:'https://zarposhcollection.com/products/blushia',
+                        img:'images/categories-img/unskippable/zarposh-blushia.jpg' },
+    'zarposh-nayirah':{ brand:'Zarposh',          name:'Nayirah',                 desc:'Rouge suit with embroidered dupatta',
+                        link:'https://zarposhcollection.com/products/nayirah',
+                        img:'images/categories-img/unskippable/zarposh-nayirah.jpg' },
+    /* Generation \u2013 Phool. 'acc' replaces the default accessories for this look only. */
+    'generation-phool':{ brand:'Generation',      name:'Phool Embroidered Set',   desc:'Mauve pink embroidered kurta with shalwar',
+                        link:'https://generation.pk/products/w26w3063?variant=62683532624242',
+                        img:'images/complete-look/generation-phool-dress.jpg',
+                        acc:{
+                          hijab: { name:'Metallic Chiffon Silk \u2013 Midnight Ruby', where:'Shop at Modesatire',
+                                   link:'https://modesatire.com/collections/chiffon-silk/products/metallic-chiffon-silk-midnight-ruby',
+                                   img:'images/complete-look/phool-hijab-midnight-ruby.jpg' },
+                          niqab: { name:'Hijab, Niqab & Cap Set \u2013 Caramel Brew', where:'Shop at Scarfs n Scarf',
+                                   link:'https://scarfsnscarf.pk/collections/hijab-niqab-cap-set/products/hijab-niqab-cap-set-caramel-brew',
+                                   img:'images/complete-look/phool-niqab-cap-set.jpg' },
+                          jewel: { name:'Multi-Layered Gold Bracelet', where:'Shop at Clara',
+                                   link:'https://clara.pk/collections/top-picks/products/multi-layered-gold-plated-adjustable-bracelet',
+                                   img:'images/complete-look/phool-bracelet.jpg' },
+                          shoes: { name:'Big Tree Formal Heels', where:'Shop at Shoelett',
+                                   link:'https://shoelettofficial.pk/products/big-tree-women-s-formal-heels',
+                                   img:'images/complete-look/phool-heels.jpg' }
+                        } }
+  };
+
+  var ACCESSORIES = {
+    hijab:  { name:'Matching Hijab',  where:'Shop at Modesatire',   link:'https://modesatire.com/',
+              img:'images/complete-look/hijab.jpg' },
+    niqab:  { name:'Matching Niqab',  where:'Shop at Scarfs n Scarf', link:'https://scarfsnscarf.pk/collections/hijab-niqab-cap-set',
+              img:'images/complete-look/niqab.jpg' },
+    jewel:  { name:'Jewellery',       where:'Shop jewellery',       link:'https://www.google.com/search?q=pakistani+jewellery+set+online',
+              img:'images/complete-look/jewellery.jpg' },
+    shoes:  { name:'Shoes',           img:'images/complete-look/shoes.jpg',
+              brands:[
+                { label:'Shoeltto',  link:'https://www.google.com/search?q=Shoeltto+shoes+Pakistan' },
+                { label:'Valencia',  link:'https://www.google.com/search?q=Valencia+shoes+Pakistan' },
+                { label:'Insignia',  link:'https://www.google.com/search?q=Insignia+shoes+Pakistan' }
+              ] }
+  };
+  </script>
+  <script>
+  (function () {
+    var params = new URLSearchParams(location.search);
+    var key = params.get('look');
+    if (!LOOKS[key]) key = Object.keys(LOOKS)[0];
+    var look = LOOKS[key];
+    document.title = look.name + ' \u2013 Complete the Muslimah Look';
+    document.getElementById('clBrand').textContent = look.brand + ' \u00b7 ' + look.name;
+
+    function esc(t){ var d=document.createElement('div'); d.textContent=t; return d.innerHTML; }
+    function pic(src, alt){ return '<img src="'+esc(src)+'" alt="'+esc(alt)+'" loading="lazy">'; }
+    function tile(cls, kind, name, where, link, img){
+      return '<a class="cl-tile '+cls+'" data-initial="'+esc(kind.charAt(0))+'" href="'+esc(link)+'" target="_blank" rel="noopener noreferrer" aria-label="'+esc(kind+': '+name)+'">'
+        + pic(img, name) + '<span class="cl-shade"></span>'
+        + '<span class="cl-label"><span class="cl-kind">'+esc(kind)+'</span><span class="cl-name">'+esc(name)+'</span><span class="cl-where">'+esc(where)+' &#8599;</span></span></a>';
+    }
+    var A = {}, html = '';
+    Object.keys(ACCESSORIES).forEach(function(k){ A[k] = (look.acc && look.acc[k]) || ACCESSORIES[k]; });
+    html += tile('cl-dress','The Dress', look.name, 'Shop at '+look.brand, look.link, look.img);
+    html += tile('cl-hijab','Hijab', A.hijab.name, A.hijab.where, A.hijab.link, A.hijab.img);
+    html += tile('cl-niqab','Niqab', A.niqab.name, A.niqab.where, A.niqab.link, A.niqab.img);
+    html += tile('cl-jewel','Jewellery', A.jewel.name, A.jewel.where, A.jewel.link, A.jewel.img);
+    /* shoes: one product link -> normal tile; otherwise picture + one chip per brand (a tile can't hold several links, so it is a div) */
+    if (A.shoes.link) {
+      html += tile('cl-shoes','Shoes', A.shoes.name, A.shoes.where, A.shoes.link, A.shoes.img);
+    } else {
+    var chips = A.shoes.brands.map(function(b){
+      return '<a class="cl-chip" href="'+esc(b.link)+'" target="_blank" rel="noopener noreferrer">'+esc(b.label)+' &#8599;</a>';
+    }).join('');
+    html += '<div class="cl-tile cl-shoes" data-initial="S">' + pic(A.shoes.img,'Shoes') + '<span class="cl-shade"></span>'
+          + '<span class="cl-label"><span class="cl-kind">Shoes</span><span class="cl-name">'+esc(A.shoes.name)+'</span></span>'
+          + '<div class="cl-chips">'+chips+'</div></div>';
+    }
+
+    var grid = document.getElementById('clGrid');
+    grid.innerHTML = html;
+    [].forEach.call(grid.querySelectorAll('img'), function(im){
+      im.addEventListener('error', function(){ im.parentNode.classList.add('noimg'); im.remove(); });
+    });
+  })();
+  </script>
+  <script type="text/javascript" src="js/nav.js"></script>
+</body>
+</html>

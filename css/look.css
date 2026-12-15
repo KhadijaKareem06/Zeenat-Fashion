@@ -1,0 +1,82 @@
+/* ---------- The Plum Edit: scattered pieces + moving model ---------- */
+.look{
+    background:#efe5d6;
+    padding:96px 24px 104px;
+    font-family:'Inter','Montserrat',sans-serif;
+    overflow:hidden;
+}
+.look-head{ text-align:center; margin-bottom:56px; }
+.look-eyebrow{
+    font-size:13px;font-weight:600;letter-spacing:4px;text-transform:uppercase;color:#3b2a20;
+    position:relative;display:inline-block;padding:0 54px;
+}
+.look-eyebrow::before,.look-eyebrow::after{ content:"";position:absolute;top:50%;width:36px;height:1px;background:#3b2a20; }
+.look-eyebrow::before{ left:0; } .look-eyebrow::after{ right:0; }
+.look .look-sub{ color:#7d6a5b;padding:0;margin:16px 0 0;font-size:15px;letter-spacing:.4px; }
+
+.look-grid{
+    max-width:1180px;margin:0 auto;
+    display:grid;grid-template-columns:1.8fr 1fr;gap:56px;align-items:center;
+}
+/* collage: same proportions as the video column so they scale together */
+.look-collage{ position:relative;width:100%;aspect-ratio:724/711; }
+.piece{
+    position:absolute;margin:0;
+    background:#fffaf3;padding:9px 9px 34px;
+    box-shadow:0 16px 36px rgba(59,42,32,.22),0 2px 6px rgba(0,0,0,.08);
+    transform:rotate(var(--r,0deg));
+    transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s;
+}
+.piece img{ display:block;width:100%;height:auto;max-width:none; }
+.piece figcaption{
+    position:absolute;left:0;right:0;bottom:11px;text-align:center;
+    font-size:clamp(7.5px,.85vw,10.5px);font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:#8a6244;
+}
+.piece:hover{ transform:rotate(0) scale(1.06);z-index:20 !important;box-shadow:0 26px 50px rgba(59,42,32,.32); }
+
+.piece--drape { left:2%;  top:3%;  width:40%; --r:-6deg; z-index:2; }
+.piece--satin { left:42%; top:0%;  width:21%; --r:4deg;  z-index:3; }
+.piece--sleeve{ left:71%; top:12%; width:21%; --r:-3deg; z-index:2; }
+.piece--heels { left:6%;  top:57%; width:34%; --r:6deg;  z-index:4; }
+.piece--swatch{ left:46%; top:63%; width:20%; --r:-8deg; z-index:5; }
+
+.look-video{ position:relative;width:100%;aspect-ratio:9/16;max-width:420px;justify-self:end;mix-blend-mode:multiply; }
+/* the video's studio backdrop is normalised to pure white and multiplied into the section colour,
+   so the model appears to walk straight on the page (no card, frame or shadow) */
+.look-video video{
+    position:relative;z-index:1;display:block;width:100%;height:100%;object-fit:cover;
+    background:transparent;
+}
+
+.look-cta{ text-align:center;margin-top:64px; }
+.look-btn{
+    display:inline-block;padding:19px 48px;background:#a67c5b;color:#faf3e8;text-decoration:none;
+    font-size:13px;font-weight:600;letter-spacing:3px;text-transform:uppercase;
+    transition:background .3s,transform .3s,box-shadow .3s;
+}
+.look-btn:hover{ background:#3b2a20;transform:translateY(-3px);box-shadow:0 14px 30px rgba(59,42,32,.3); }
+
+/* scroll reveal (only when JS has switched it on) */
+.look.will-reveal .piece{ opacity:0;transform:translateY(46px) rotate(var(--r,0deg)) scale(.95); }
+.look.will-reveal .look-video{ opacity:0;transform:translateY(30px); }
+.look.will-reveal.is-in .piece{ opacity:1;transform:rotate(var(--r,0deg)); }
+.look.will-reveal.is-in .look-video{ opacity:1;transform:none; }
+.look.will-reveal.is-in .piece:hover{ transform:rotate(0) scale(1.06); }
+.look.will-reveal .piece,.look.will-reveal .look-video{
+    transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1),box-shadow .5s;
+}
+.look.is-in .piece--drape{ transition-delay:.05s; } .look.is-in .piece--satin{ transition-delay:.18s; }
+.look.is-in .piece--sleeve{ transition-delay:.3s; } .look.is-in .piece--heels{ transition-delay:.42s; }
+.look.is-in .piece--swatch{ transition-delay:.54s; } .look.is-in .look-video{ transition-delay:.2s; }
+.look.is-in .piece:hover{ transition-delay:0s; }
+
+@media (max-width:900px){
+    .look{ padding:72px 16px 80px; }
+    .look-grid{ grid-template-columns:1fr;gap:56px; }
+    .look-video{ order:-1;justify-self:center;width:min(78%,340px); }
+    .piece{ padding:6px 6px 22px; }
+    .piece figcaption{ bottom:6px;letter-spacing:1.5px;font-size:7px; }
+}
+@media (prefers-reduced-motion:reduce){
+    .look.will-reveal .piece,.look.will-reveal .look-video{ transition:none; }
+}

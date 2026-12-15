@@ -1,0 +1,47 @@
+/* Complete the look page - scoped to .cl so nothing else on the site changes */
+.cl{padding:clamp(110px,13vw,150px) 24px 90px;font-family:'Inter','Montserrat',sans-serif;color:var(--brown-deep,#3b2a20);background:var(--bg-soft,#f3ece0);min-height:100vh}
+.cl *{box-sizing:border-box}
+.cl-back{display:inline-block;max-width:1240px;margin:0 auto 26px;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#8a6244;text-decoration:none}
+.cl-wrap{max-width:1240px;margin:0 auto}
+.cl-back:hover{color:#3b2a20}
+.cl-head{text-align:center;margin-bottom:46px}
+.cl-eyebrow{font-size:12px;letter-spacing:.34em;text-transform:uppercase;color:#a8823f;font-weight:600}
+.cl .cl-title{margin:12px 0 0;padding:0;font-family:'Instrument Serif','Playfair Display',serif;font-weight:400;font-size:clamp(38px,6vw,72px);line-height:1.05;color:#3b2a20}
+.cl .cl-title em{font-style:italic;color:#a67c5b}
+.cl .cl-sub{margin:14px auto 0;max-width:520px;font-size:15px;line-height:1.7;color:#7d6a5b}
+
+/* sketch layout: dress (tall) | hijab over niqab | jewellery over shoes */
+.cl-grid{display:grid;grid-template-columns:1.25fr 1fr 1fr;grid-template-rows:1fr 1fr;gap:22px;height:min(78vw,760px)}
+.cl-tile{position:relative;display:block;overflow:hidden;border-radius:20px;background:#eadfcd;border:1px solid rgba(166,124,91,.28);box-shadow:0 14px 34px -20px rgba(59,42,32,.4);color:inherit;text-decoration:none;transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s}
+.cl-tile:hover{transform:translateY(-6px);box-shadow:0 30px 50px -24px rgba(59,42,32,.55)}
+.cl-tile:focus-visible,.cl-chip:focus-visible{outline:3px solid #a67c5b;outline-offset:3px}
+.cl-dress{grid-column:1;grid-row:1 / span 2}
+.cl-hijab{grid-column:2;grid-row:1}
+.cl-niqab{grid-column:2;grid-row:2}
+.cl-jewel{grid-column:3;grid-row:1}
+.cl-shoes{grid-column:3;grid-row:2}
+.cl-tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center;transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.cl-tile:hover img{transform:scale(1.06)}
+.cl-tile.noimg{background:linear-gradient(150deg,#eadfcd,#d9c3a8)}
+.cl-tile.noimg::before{content:attr(data-initial);position:absolute;inset:0;display:grid;place-items:center;font-family:'Instrument Serif',serif;font-size:clamp(60px,9vw,120px);color:rgba(138,98,68,.35)}
+.cl-shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(34,18,12,.72),rgba(34,18,12,.05) 55%,transparent)}
+.cl-label{position:absolute;left:18px;right:18px;bottom:16px;color:#faf3e8}
+.cl-kind{display:block;font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:#e9d7a8;font-weight:600}
+.cl-name{display:block;margin-top:6px;font-family:'Instrument Serif',serif;font-size:clamp(22px,2.6vw,32px);line-height:1.1}
+.cl-where{display:inline-block;margin-top:8px;font-size:12.5px;font-weight:600;letter-spacing:.05em;opacity:.92}
+.cl-shoes .cl-label{bottom:62px}
+.cl-chips{position:absolute;left:14px;right:14px;bottom:14px;z-index:3;display:flex;flex-wrap:wrap;gap:8px}
+.cl-chip{padding:8px 14px;border-radius:999px;background:rgba(255,252,246,.95);color:#3b2a20;font-size:12.5px;font-weight:600;text-decoration:none;transition:background .25s,color .25s}
+.cl-chip:hover{background:#3b2a20;color:#faf3e8}
+.cl-foot{text-align:center;margin-top:44px}
+.cl-foot a{display:inline-block;padding:16px 38px;background:#a67c5b;color:#faf3e8;text-decoration:none;font-size:13px;font-weight:600;letter-spacing:3px;text-transform:uppercase;transition:background .3s,transform .3s}
+.cl-foot a:hover{background:#3b2a20;transform:translateY(-3px)}
+.cl-note{margin-top:14px;font-size:12.5px;color:#7d6a5b}
+
+@media (max-width:900px){
+  .cl-grid{height:auto;grid-template-columns:1fr 1fr;grid-template-rows:auto;gap:16px}
+  .cl-dress{grid-column:1 / span 2;grid-row:auto;aspect-ratio:4/5}
+  .cl-hijab,.cl-niqab,.cl-jewel,.cl-shoes{grid-column:auto;grid-row:auto;aspect-ratio:3/4}
+}
+@media (max-width:480px){.cl{padding-left:14px;padding-right:14px}.cl-grid{gap:12px}}
+@media (prefers-reduced-motion:reduce){.cl-tile,.cl-tile img{transition:none}}

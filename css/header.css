@@ -1,0 +1,131 @@
+/* ---------- ZEENAT header (index) ---------- */
+.zn-header{
+    position:fixed;
+    top:0;left:0;right:0;
+    z-index:1000;
+    --p:0;                      /* scroll progress 0 -> 1, set by js/header.js */
+    color:#faf3e8;
+    background:rgba(250,246,239,calc(var(--p)));
+    box-shadow:0 1px 0 rgba(0,0,0,calc(var(--p) * .08));
+    font-family:'Montserrat',sans-serif;
+}
+.zn-header.is-solid{ color:#3b2a20; }
+.zn-header.is-open{ background:#fffaf3; }
+.zn-header a,.zn-header button{ color:inherit; text-decoration:none; }
+
+.zn-bar{
+    height:72px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 32px;
+}
+.zn-links{ display:flex; gap:30px; flex:1; }
+.zn-links a{
+    font-size:12px;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    font-weight:600;
+    position:relative;
+    padding:6px 0;
+}
+.zn-links a::after{
+    content:"";position:absolute;left:0;bottom:0;height:1px;width:0;
+    background:currentColor;transition:width .3s;
+}
+.zn-links a:hover::after{ width:100%; }
+
+.zn-icons{ display:flex; align-items:center; gap:6px; flex:1; justify-content:flex-end; }
+.zn-icon{
+    position:relative;
+    width:40px;height:40px;
+    display:flex;align-items:center;justify-content:center;
+    background:none;border:0;cursor:pointer;
+    transition:transform .2s, color .2s;
+}
+.zn-icon:hover{ transform:translateY(-2px); color:#8a6244; }
+.zn-icon svg{ width:22px;height:22px; }
+.zn-count{
+    position:absolute;top:3px;right:1px;
+    min-width:16px;height:16px;border-radius:8px;
+    background:#a67c5b;color:#faf3e8;
+    font-size:10px;font-weight:700;
+    display:flex;align-items:center;justify-content:center;
+}
+
+/* search drop-down */
+.zn-search{
+    max-height:0;overflow:hidden;
+    background:#fffaf3;
+    transition:max-height .35s ease;
+}
+.zn-search.open{ max-height:70px; }
+.zn-search input{
+    width:100%;height:56px;border:0;outline:0;
+    padding:0 32px;font-size:15px;letter-spacing:1px;color:#3b2a20;
+    font-family:inherit;
+}
+
+/* The big moving wordmark */
+.zn-logo{
+    position:fixed;
+    left:50%;top:44vh;
+    transform:translate(-50%,-50%);
+    z-index:1001;
+    font-family:'Cinzel','Playfair Display',serif;
+    font-weight:600;
+    font-size:clamp(54px,11vw,150px);
+    letter-spacing:.18em;
+    padding-left:.18em;           /* balances trailing letter-spacing so it is truly centred */
+    line-height:1;
+    color:#faf3e8;
+    text-decoration:none;
+    white-space:nowrap;
+    text-shadow:0 2px 18px rgba(0,0,0,.35);
+    animation:znLogoIn 2.2s cubic-bezier(.2,.7,.2,1) both;
+    will-change:top,font-size;
+}
+.zn-logo.is-solid{ color:#3b2a20; text-shadow:none; }
+@keyframes znLogoIn{
+    from{ opacity:0; letter-spacing:.5em; filter:blur(8px); }
+    to  { opacity:1; letter-spacing:.18em; filter:blur(0); }
+}
+
+/* burger (mobile) */
+.zn-burger{
+    display:none;
+    width:40px;height:40px;background:none;border:0;cursor:pointer;
+    flex-direction:column;justify-content:center;gap:5px;padding:0 9px;
+}
+.zn-burger span{ display:block;height:2px;background:currentColor;transition:transform .3s,opacity .3s; }
+.zn-burger[aria-expanded="true"] span:nth-child(1){ transform:translateY(7px) rotate(45deg); }
+.zn-burger[aria-expanded="true"] span:nth-child(2){ opacity:0; }
+.zn-burger[aria-expanded="true"] span:nth-child(3){ transform:translateY(-7px) rotate(-45deg); }
+
+@media (max-width:768px){
+    .zn-bar{ padding:0 12px; }
+    .zn-burger{ display:flex; }
+    .zn-links{
+        position:absolute;top:72px;left:0;right:0;
+        flex-direction:column;gap:0;
+        background:#fffaf3;color:#3b2a20;
+        max-height:0;overflow:hidden;
+        transition:max-height .4s ease;
+    }
+    .zn-links.open{ max-height:320px; }
+    .zn-links a{ padding:16px 24px; border-top:1px solid #eee; }
+    .zn-burger{ flex:0 0 40px; align-items:stretch; }
+    .zn-icons{ flex:1; }
+    .zn-logo{ letter-spacing:.12em; padding-left:.12em; }
+    .zn-search input{ padding:0 16px; }
+}
+@media (prefers-reduced-motion:reduce){ .zn-logo{ animation:none; } }
+
+/* ---------- footer wordmark ---------- */
+.footer-brand{ text-decoration:none; }
+.footer-container .footer-1 .footer-brand h2{
+    font-family:'Cinzel','Playfair Display',serif;
+    font-weight:600;
+    font-size:30px;
+    letter-spacing:.22em;
+}

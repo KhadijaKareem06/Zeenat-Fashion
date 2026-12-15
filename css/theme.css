@@ -1,0 +1,16 @@
+/* ZEENAT theme: beige + brown. Loaded last on every page. */
+:root{
+    --bg:#faf6ef;          /* page */
+    --bg-soft:#f3ece0;     /* alternate sections */
+    --bg-deep:#eadfcd;     /* panels, strips */
+    --line:#dccfba;        /* borders */
+    --brown-light:#a67c5b; /* buttons, accents */
+    --brown-mid:#8a6244;   /* accent text */
+    --brown-dark:#4a3426;  /* hover */
+    --brown-deep:#3b2a20;  /* text, footer */
+    --on-brown:#faf3e8;    /* text on brown */
+    --muted:#7d6a5b;
+}
+html{ background:var(--bg); }
+body{ background:var(--bg); color:var(--brown-deep); }
+::selection{ background:var(--brown-light); color:var(--on-brown); }

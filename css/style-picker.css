@@ -1,0 +1,194 @@
+/* ---------- "Pick your style": button + dialog ---------- */
+.sp{
+    background:#f3ece0;
+    padding:84px 20px 92px;
+    text-align:center;
+    font-family:'Inter','Montserrat',sans-serif;
+    color:#3b2a20;
+}
+.sp .sp-eyebrow{
+    display:block;
+    font-size:12.5px;font-weight:600;letter-spacing:4px;text-transform:uppercase;
+    color:#7d6a5b;margin-bottom:14px;
+}
+.sp .sp-title{
+    font-family:'Instrument Serif','Playfair Display',serif;
+    font-weight:400;color:#3b2a20;
+    font-size:clamp(36px,5vw,64px);line-height:1.05;
+    margin-bottom:38px;
+}
+
+/* the button */
+.sp-open{
+    position:relative;
+    display:inline-flex;align-items:center;gap:16px;
+    padding:22px 42px;
+    background:#a67c5b;color:#faf3e8;border:0;cursor:pointer;
+    font:inherit;font-size:15px;font-weight:600;letter-spacing:3px;text-transform:uppercase;
+    transition:background .3s,transform .3s,box-shadow .3s;
+}
+.sp-open::after{                      /* thin outline that breathes outward on hover */
+    content:"";position:absolute;inset:-7px;border:1px solid #a67c5b;
+    transition:inset .3s,border-color .3s;pointer-events:none;
+}
+.sp-open:hover{ background:#3b2a20; transform:translateY(-3px); box-shadow:0 14px 30px rgba(59,42,32,.3); }
+.sp-open:hover::after{ inset:-11px; border-color:#3b2a20; }
+.sp-open:focus-visible{ outline:2px solid #a67c5b; outline-offset:12px; }
+.sp-open-arrow{ width:22px;height:22px;transition:transform .3s; }
+.sp-open:hover .sp-open-arrow{ transform:translateX(6px); }
+
+/* the dialog */
+body.sp-lock{ overflow:hidden; }
+.sp-dialog{
+    border:0;padding:0;background:transparent;color:#3b2a20;
+    width:min(800px,calc(100% - 24px));
+    max-width:none;max-height:calc(100vh - 24px);
+    overflow:visible;
+    margin:auto;position:fixed;inset:0;height:fit-content;
+    font-family:'Inter','Montserrat',sans-serif;
+}
+.sp-dialog::backdrop{
+    background:rgba(35,24,18,.62);
+    backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);
+}
+.sp-dialog[open]{ animation:spFade .25s ease both; }
+.sp-dialog[open] .sp-card{ animation:spPop .45s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes spFade{ from{opacity:0} to{opacity:1} }
+@keyframes spPop{
+    from{ opacity:0; transform:translateY(28px) scale(.97); }
+    to  { opacity:1; transform:none; }
+}
+.sp-card{
+    position:relative;
+    background:#fffaf2;
+    padding:46px 48px 24px;
+    max-height:calc(100vh - 24px);overflow-y:auto;
+    box-shadow:0 40px 90px rgba(0,0,0,.4);
+}
+.sp-card::before{                     /* slim plum accent bar */
+    content:"";position:absolute;left:0;top:0;right:0;height:5px;
+    background:linear-gradient(90deg,#3b2a20,#a67c5b,#c9a982);
+}
+.sp-x{
+    position:absolute;top:16px;right:18px;width:40px;height:40px;
+    background:none;border:0;cursor:pointer;
+    font-size:34px;line-height:1;color:#7d6a5b;
+    transition:color .2s,transform .3s;
+}
+.sp-x:hover{ color:#3b2a20; transform:rotate(90deg); }
+
+.sp-progress{ display:flex;gap:6px;margin:0 46px 34px 0; }
+.sp-progress i{ flex:1;height:4px;background:#e6dac6;transition:background .4s; }
+.sp-progress i.is-done{ background:#3b2a20; }
+.sp-progress i.is-now{ background:#a67c5b; }
+
+.sp-step,.sp-result{ text-align:center; }
+.sp-step[hidden],.sp-result[hidden]{ display:none; }
+.sp-step.is-in,.sp-result.is-in{ animation:spSlide .45s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes spSlide{
+    from{ opacity:0; transform:translateX(34px); }
+    to  { opacity:1; transform:none; }
+}
+.sp-kicker{
+    font-size:12px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#8a7766;
+    margin-bottom:10px;
+}
+.sp-dialog .sp-question{
+    font-family:'Instrument Serif','Playfair Display',serif;
+    font-weight:400;color:#3b2a20;padding:0;margin:0 0 6px;
+    font-size:clamp(38px,5.5vw,60px);line-height:1.05;
+}
+.sp-dialog .sp-hint{ color:#8a7766;font-size:14px;padding:0;margin:0 0 30px; }
+
+.sp-options{
+    display:grid;gap:14px;
+    grid-template-columns:repeat(2,1fr);
+}
+.sp-options.is-three{ grid-template-columns:repeat(3,1fr); }
+.sp-opt{
+    position:relative;
+    display:flex;flex-direction:column;gap:6px;align-items:flex-start;text-align:left;
+    padding:24px 22px 22px;
+    background:#fffaf3;border:1px solid #dccfba;cursor:pointer;
+    font:inherit;color:#3b2a20;
+    opacity:0;animation:spOptIn .5s cubic-bezier(.2,.8,.2,1) forwards;
+    transition:background .25s,color .25s,border-color .25s,transform .25s,box-shadow .25s;
+}
+@keyframes spOptIn{
+    from{ opacity:0; transform:translateY(16px); }
+    to  { opacity:1; transform:none; }
+}
+.sp-opt-name{ font-family:'Instrument Serif','Playfair Display',serif;font-size:28px;line-height:1.1; }
+.sp-opt-desc{ font-size:13px;color:#8a7766;transition:color .25s; }
+.sp-opt::after{
+    content:"";position:absolute;top:16px;right:16px;width:20px;height:20px;border-radius:50%;
+    border:1px solid #c9b9a0;
+    transition:background .25s,border-color .25s;
+}
+.sp-opt:hover{ border-color:#3b2a20; transform:translateY(-4px); box-shadow:0 14px 26px rgba(59,42,32,.12); }
+.sp-opt:hover::after{ border-color:#3b2a20; }
+.sp-opt:focus-visible{ outline:2px solid #a67c5b; outline-offset:2px; }
+.sp-opt.is-picked{ background:#3b2a20;color:#faf3e8;border-color:#3b2a20; }
+.sp-opt.is-picked .sp-opt-desc{ color:#d9c9b0; }
+.sp-opt.is-picked::after{
+    background:#a67c5b url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='5 12.5 10 17.5 19 7'/%3E%3C/svg%3E") center/12px no-repeat;
+    border-color:#a67c5b;
+}
+
+/* result */
+.sp-summary{
+    list-style:none;margin:6px auto 30px;padding:0;
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;text-align:left;
+}
+.sp-summary li{ padding:16px 18px;background:#fffaf3;border:1px solid #dccfba;font-size:19px;font-family:'Instrument Serif','Playfair Display',serif; }
+.sp-summary li span{
+    display:block;font-family:'Inter','Montserrat',sans-serif;
+    font-size:11px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:#8a7766;margin-bottom:6px;
+}
+.sp-actions{ display:flex;gap:14px;justify-content:center;flex-wrap:wrap; }
+.sp-btn{
+    padding:17px 36px;font:inherit;font-size:13px;font-weight:600;letter-spacing:2px;text-transform:uppercase;
+    border:1px solid #3b2a20;background:transparent;color:#3b2a20;cursor:pointer;text-decoration:none;
+    transition:background .25s,color .25s,border-color .25s;
+}
+.sp-btn:hover{ background:#3b2a20;color:#faf3e8; }
+.sp-btn--dark{ background:#a67c5b;border-color:#a67c5b;color:#faf3e8; }
+.sp-btn--dark:hover{ background:#3b2a20;border-color:#3b2a20; }
+
+/* footer of the dialog */
+.sp-foot{
+    display:flex;align-items:center;justify-content:space-between;gap:14px;
+    margin-top:30px;padding-top:18px;border-top:1px solid #e6dac6;min-height:56px;
+}
+.sp-back{
+    background:none;border:0;cursor:pointer;font:inherit;font-size:14px;color:#7d6a5b;padding:6px 0;flex:none;
+    transition:color .2s,transform .2s;
+}
+.sp-back:hover{ color:#3b2a20;transform:translateX(-3px); }
+.sp-back[disabled]{ visibility:hidden; }
+.sp-chosen{ display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end; }
+.sp-chip{
+    font:inherit;font-size:12px;padding:5px 11px;background:#3b2a20;color:#faf3e8;border:0;cursor:pointer;
+    transition:background .2s;
+}
+.sp-chip:hover{ background:#a67c5b; }
+
+@media (max-width:640px){
+    .sp{ padding:64px 16px 72px; }
+    .sp-open{ padding:20px 30px;font-size:14px;letter-spacing:2.5px; }
+    .sp-card{ padding:40px 20px 18px; }
+    .sp-progress{ margin-right:40px; }
+    .sp-options,.sp-options.is-three{ grid-template-columns:1fr 1fr;gap:10px; }
+    .sp-opt{ padding:18px 14px 16px; }
+    .sp-opt-name{ font-size:23px; }
+    .sp-opt::after{ top:10px;right:10px;width:16px;height:16px; }
+    .sp-foot{ flex-direction:column-reverse;align-items:stretch; }
+    .sp-chosen{ justify-content:flex-start; }
+}
+@media (prefers-reduced-motion:reduce){
+    .sp-dialog[open],.sp-dialog[open] .sp-card,.sp-step.is-in,.sp-result.is-in{ animation:none; }
+    .sp-opt{ animation:none;opacity:1; }
+}
+
+.sp-result .sp-question{ margin-bottom:28px; }
+.sp-chosen[hidden]{ display:none; }
