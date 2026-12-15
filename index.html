@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head> 
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Home</title>
+    <link href="https://fonts.googleapis.com/css?family=Lora:400,700|Montserrat:300" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Chivo:300,700|Playfair+Display:700i" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Beth+Ellen&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Nova+Cut|Nova+Script&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style_index.css">
+    <link rel="stylesheet" href="css/merlin.css">
+    <link rel="stylesheet" href="css/demo.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/header.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Instrument+Serif&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style-picker.css">
+    <link rel="stylesheet" href="css/categories-home.css">
+    <link rel="stylesheet" href="css/look.css">
+    <link rel="stylesheet" href="css/categories.css">
+</head> 
+<body>  
+  <!-- header -->
+    <header class="zn-header" id="znHeader">
+      <div class="zn-bar">
+        <button class="zn-burger" id="znBurger" aria-label="Menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+
+        <div class="zn-links" id="znLinks" role="navigation">
+          <a href="index.html">Home</a>
+          <a href="products.html">Products</a>
+          <a href="categories.html">Categories</a>
+          <a href="contact.html">Contact Us</a>
+        </div>
+
+        <div class="zn-icons">
+          <button class="zn-icon" id="znSearchBtn" aria-label="Search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg>
+          </button>
+          <a class="zn-icon" href="login.html" aria-label="Account">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg>
+          </a>
+          <a class="zn-icon zn-cart" href="products.html" aria-label="Cart">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+            <span class="zn-count">0</span>
+          </a>
+        </div>
+      </div>
+
+      <form class="zn-search" id="znSearch" action="products.html" onsubmit="return false;">
+        <input type="search" placeholder="Search for styles, kurtas, shoes..." aria-label="Search">
+      </form>
+    </header>
+
+    <a class="zn-logo" id="znLogo" href="index.html" aria-label="ZEENAT home">ZEENAT</a>
+    <!-- header -->
+
+    <!-- ALL THE LINKS WILL GO TO categories.html -->
+      <header class="hero-video">
+        <video class="hero-video__bg" autoplay muted loop playsinline preload="auto" poster="images/index-img/Off-the-Wall.jpg" aria-hidden="true">
+          <source src="videos/hero-bg.mp4" type="video/mp4">
+        </video>
+        <div class="hero-video__overlay"></div>
+        <div class="hero-video__content">
+          <p>For the Young, Wild &amp; Stylish</p>
+          <a class="hero-video__btn" href="categories.html">Shop Now</a>
+        </div>
+      </header>
+
+<section class="sp" id="stylePicker">
+        <span class="sp-eyebrow">Not sure where to start?</span>
+        <h2 class="sp-title">Find your look in six steps</h2>
+        <button class="sp-open" id="spOpen" type="button" aria-haspopup="dialog">
+          <span>Pick your style</span>
+          <svg class="sp-open-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg>
+        </button>
+      </section>
+
+      <dialog class="sp-dialog" id="spDialog" aria-labelledby="spQuestion">
+        <div class="sp-card">
+          <button class="sp-x" id="spClose" type="button" aria-label="Close">&times;</button>
+          <div class="sp-progress" id="spProgress" aria-hidden="true"></div>
+
+          <div class="sp-step" id="spStep">
+            <div class="sp-kicker" id="spKicker"></div>
+            <h3 class="sp-question" id="spQuestion"></h3>
+            <div class="sp-hint" id="spHint">Choose one</div>
+            <div class="sp-options" id="spOptions"></div>
+          </div>
+
+          <div class="sp-result" id="spResult" hidden>
+            <div class="sp-kicker">All done</div>
+            <h3 class="sp-question">Your style</h3>
+            <ul class="sp-summary" id="spSummary"></ul>
+            <div class="sp-actions">
+              <a class="sp-btn sp-btn--dark" id="spShow" href="products.html">Show results</a>
+              <button class="sp-btn" id="spReset" type="button">Start over</button>
+            </div>
+          </div>
+
+          <div class="sp-foot">
+            <button class="sp-back" id="spBack" type="button">&larr; Back</button>
+            <div class="sp-chosen" id="spChosen"></div>
+          </div>
+        </div>
+      </dialog>
+
+      <br><br>
+
+      <section class="cat" id="categoriesSection">
+        <div class="cat-head">
+          <span class="cat-eyebrow">Shop by category</span>
+        </div>
+        <div class="cat-grid">
+          <a class="cat-card" href="categories.html" aria-label="Muslimah">
+            <img src="images/index-img/cat-muslimah.png" alt="Muslimah collection" loading="lazy">
+            <span class="cat-shade"></span>
+            <span class="cat-info">
+              <span class="cat-name">Muslimah</span>
+              <span class="cat-tag">Modest. Elegant. Effortless.</span>
+              <span class="cat-cta">Shop now &rarr;</span>
+            </span>
+          </a>
+          <a class="cat-card" href="categories.html" aria-label="Western">
+            <img src="images/index-img/cat-western.png" alt="Western collection" loading="lazy">
+            <span class="cat-shade"></span>
+            <span class="cat-info">
+              <span class="cat-name">Western</span>
+              <span class="cat-tag">Sharp cuts, clean lines.</span>
+              <span class="cat-cta">Shop now &rarr;</span>
+            </span>
+          </a>
+          <a class="cat-card" href="categories.html" aria-label="Eastern">
+            <img src="images/index-img/cat-eastern.png" alt="Eastern collection" loading="lazy">
+            <span class="cat-shade"></span>
+            <span class="cat-info">
+              <span class="cat-name">Eastern</span>
+              <span class="cat-tag">Embroidery, heritage, grace.</span>
+              <span class="cat-cta">Shop now &rarr;</span>
+            </span>
+          </a>
+        </div>
+      </section>
+
+      <section class="look" id="lookSection">
+        <div class="look-head">
+          <span class="look-eyebrow">The Plum Edit</span>
+          <p class="look-sub">Satin, drape &amp; sparkle &mdash; the look, piece by piece.</p>
+        </div>
+
+        <div class="look-grid">
+          <div class="look-collage" aria-label="Pieces of the plum outfit">
+            <figure class="piece piece--drape"><img src="images/look/drape.jpg" alt="Draped plum shawl" loading="lazy"><figcaption>The Drape</figcaption></figure>
+            <figure class="piece piece--satin"><img src="images/look/satin.jpg" alt="Plum satin slip dress" loading="lazy"><figcaption>Satin Slip</figcaption></figure>
+            <figure class="piece piece--sleeve"><img src="images/look/sleeve.jpg" alt="Open abaya with flowing sleeve" loading="lazy"><figcaption>Open Abaya</figcaption></figure>
+            <figure class="piece piece--heels"><img src="images/look/heels.jpg" alt="Crystal embellished heels" loading="lazy"><figcaption>Crystal Heels</figcaption></figure>
+            <figure class="piece piece--swatch"><img src="images/look/swatch.jpg" alt="Plum satin fabric swatch" loading="lazy"><figcaption>Plum Satin</figcaption></figure>
+          </div>
+
+          <div class="look-video">
+            <video autoplay muted loop playsinline preload="metadata" poster="videos/model-plum-poster.jpg" aria-label="Model wearing the plum open abaya">
+              <source src="videos/model-plum.mp4" type="video/mp4">
+            </video>
+          </div>
+        </div>
+
+        <div class="look-cta"><a class="look-btn" href="products.html">Shop the look</a></div>
+      </section>
+    <!-- ALL THE LINKS WILL GO TO categories.html -->
+        
+      <br> <br> <br>
+
+      <h2 class="head-of-offer">TRENDING NOW</h2><br>
+      <p class="para-of-offer">From the runway to your wadrobe</p>
+    
+      <br><br>
+
+    <!-- ALL THE LINKS WILL GO TO products.html -->
+      <div class="index-grid-img-2">
+        <a href="products.html"><img src="images/index-img/ethan-haddox-QHGcADeeT00-unsplash.jpg" id="trans-img" alt=""></a> 
+        <a href="products.html"><img src="images/index-img/andres-jasso-PqbL_mxmaUE-unsplash (1).jpg" alt=""></a>
+        <a href="products.html"><img src="images/index-img/raul-hender-afc4HxPy2GM-unsplash (1).jpg" alt=""></a>
+        <a href="products.html"><img src="images/index-img/nike.png" alt="" srcset=""></a>
+        <a href="products.html"><img src="images/index-img/my-shoes2.png" alt="" srcset=""></a>         
+        <a href="products.html"><img src="images/index-img/my-shoes3.png" alt="" srcset=""></a>
+    </div>
+
+      
+
+      <br><br>
+
+    <!-- FOOTER -->
+    <div class="footer-container">
+      <div class="footer-1">
+        <a href="index.html" class="footer-brand"><h2>ZEENAT</h2></a>
+        <br>
+        <p><b>ONLINE SHOPPING</b></p>
+          <h6>
+            Men<br><br>
+            Women <br><br>
+            Kids <br><br>
+            Zeenat Exclusive<br><br>
+          </h6>
+      </div>
+
+      <div class="footer-2">
+        <p><b>USEFUL LINKS</b></p>
+        <h6>
+          Contact Us<br><br>
+          FAQ<br><br>
+          T&C<br><br>
+          Blog<br><br>
+          Privacy Policy<br><br>
+        </h6>
+      </div>
+
+      <div class="footer-3">
+        <p><b>100% Original</b> guarantee</p>
+          <h6>
+            for all products at ZEENAT
+          </h6>
+        <p><b>Return within 30days</b> of</p>
+          <h6>
+            receiving you order
+          </h6>
+        <p><b>Get free delivery</b> for every</p>
+          <h6>
+            order above Rs.999
+          </h6>
+        <br><br>
+      </div>
+      
+    </div>
+    <p class="copy-right"><a href="index.html">ZEENAT</a> &copy; 2026</p>
+    <br>
+  <!-- FOOTER -->
+
+  <script src="js/header.js"></script>
+  <script src="js/style-picker.js"></script>
+  <script src="js/look.js"></script>
+  </body>
+</html>
