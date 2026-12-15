@@ -22,6 +22,5 @@ Zeenat Fashion doesn't include anything related to database, it is just a HTML, 
  </video>
   </p>
  <p align="center">
- Saw all the other pages?🧐 Go check it out now!🥳 
-   https://singh-shivani.github.io/Zeenat-Fashion/
+
 </p>
